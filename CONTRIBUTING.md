@@ -1,4 +1,4 @@
-# Contributing to Template
+# Contributing to Omoikane
 
 First off, thanks for taking the time to contribute! ❤️
 
@@ -131,7 +131,7 @@ Once it's filed:
 
 ### Suggesting Enhancements
 
-This section guides you through submitting an enhancement suggestion for Template,
+This section guides you through submitting an enhancement suggestion for Omoikane,
 **including completely new features and minor improvements to existing
 functionality**.
 Following these guidelines will help maintainers and the community to understand
@@ -167,7 +167,7 @@ Enhancement suggestions are tracked as [GitLab issues](/issues).
   to. You can use [this tool](https://www.cockos.com/licecap/) to record GIFs on
   macOS and Windows, and [this tool](https://github.com/colinkeenan/silentcast) or
   [this tool](https://github.com/GNOME/byzanz) on Linux.
-- **Explain why this enhancement would be useful** to most Template users.
+- **Explain why this enhancement would be useful** to most Omoikane users.
   You may also want to point out the other projects that solved it better and
   which could serve as inspiration.
 
@@ -179,7 +179,7 @@ Enhancement suggestions are tracked as [GitLab issues](/issues).
 
 ### Commit Messages
 
-Template uses [Semantic commit messages][1].
+Omoikane uses [Semantic commit messages][1].
 
 ## Attribution
 

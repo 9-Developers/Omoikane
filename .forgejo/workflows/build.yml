@@ -1,0 +1,37 @@
+name: Build
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+  workflow_call:
+
+jobs:
+  build:
+    name: Test and cross-compile
+    runs-on: ci-go
+    timeout-minutes: 30
+    steps:
+      - name: Check out repository
+        uses: https://data.forgejo.org/actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+          ref: ${{ forgejo.sha }}
+
+      - name: Check and test
+        run: |
+          go version
+          go vet ./...
+          go test ./...
+
+      - name: Build downloads
+        run: bash .forgejo/scripts/build.sh
+
+      - name: Upload downloads
+        uses: https://data.forgejo.org/forgejo/upload-artifact@16871d9e8cfcf27ff31822cac382bbb5450f1e1e # v4.3.1
+        with:
+          name: release-downloads
+          path: dist/
+          if-no-files-found: error
+          retention-days: 7

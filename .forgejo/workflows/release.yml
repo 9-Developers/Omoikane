@@ -1,0 +1,65 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*.*.*"
+
+concurrency:
+  group: release-${{ forgejo.ref }}
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    name: Validate release tag
+    runs-on: ci-base
+    timeout-minutes: 5
+    steps:
+      - name: Validate version
+        shell: bash
+        env:
+          RELEASE_TAG: ${{ forgejo.ref_name }}
+        run: |
+          if [[ ! "$RELEASE_TAG" =~ ^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]]; then
+            echo "Invalid release tag: $RELEASE_TAG"
+            exit 1
+          fi
+
+  build:
+    needs: validate
+    uses: ./.forgejo/workflows/build.yml
+
+  security:
+    needs: validate
+    uses: ./.forgejo/workflows/security.yml
+
+  publish:
+    name: Publish Forgejo release
+    needs:
+      - build
+      - security
+    runs-on: ci-base
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - name: Check out repository
+        uses: https://data.forgejo.org/actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+          ref: ${{ forgejo.sha }}
+
+      - name: Download builds
+        uses: https://data.forgejo.org/forgejo/download-artifact@d8d0a99033603453ad2255e58720b460a0555e1e # v4.1.4
+        with:
+          name: release-downloads
+          path: dist/
+
+      - name: Publish downloads
+        env:
+          RELEASE_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RELEASE_SERVER: ${{ forgejo.server_url }}
+          RELEASE_REPOSITORY: ${{ forgejo.repository }}
+          RELEASE_TAG: ${{ forgejo.ref_name }}
+          RELEASE_SHA: ${{ forgejo.sha }}
+        run: node .forgejo/scripts/release.mjs

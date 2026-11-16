@@ -1,3 +1,3 @@
-module 9-developers/omoikane
+module 9dev.tech/omoikane
 
 go 1.26.5

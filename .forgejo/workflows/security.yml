@@ -1,0 +1,95 @@
+name: Security (Untrusted)
+
+on:
+  pull_request:
+
+jobs:
+  secrets:
+    name: Secrets
+    runs-on: ci-security
+    timeout-minutes: 10
+    steps:
+      - name: Check out repository
+        uses: https://data.forgejo.org/actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+          ref: ${{ forgejo.sha }}
+
+      - name: Scan Git history
+        run: gitleaks detect --no-banner --redact --verbose --source .
+
+  semgrep:
+    name: Semgrep
+    runs-on: ci-security
+    timeout-minutes: 15
+    steps:
+      - name: Check out repository
+        uses: https://data.forgejo.org/actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+          ref: ${{ forgejo.sha }}
+
+      - name: Scan source
+        run: >-
+          semgrep
+          scan
+          --config auto
+          --sarif
+          --sarif-output=semgrep.sarif
+          --text
+          --error
+          ${{ forgejo.workspace }}
+
+      - name: Upload report
+        if: always()
+        uses: https://data.forgejo.org/forgejo/upload-artifact@16871d9e8cfcf27ff31822cac382bbb5450f1e1e # v4.3.1
+        with:
+          name: semgrep
+          path: semgrep.sarif
+
+  trivy-blocking:
+    name: Trivy (blocking)
+    runs-on: ci-security
+    timeout-minutes: 15
+    steps:
+      - name: Check out repository
+        uses: https://data.forgejo.org/actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+          ref: ${{ forgejo.sha }}
+
+      - name: Scan repository
+        run: >-
+          trivy
+          fs
+          --exit-code 1
+          --severity HIGH,CRITICAL
+          --scanners license,misconfig,secret,vuln
+          ${{ forgejo.workspace }}
+
+  trivy-report:
+    name: Trivy (report)
+    runs-on: ci-security
+    timeout-minutes: 15
+    steps:
+      - name: Check out repository
+        uses: https://data.forgejo.org/actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+          ref: ${{ forgejo.sha }}
+
+      - name: Scan repository
+        run: >-
+          trivy
+          fs
+          --scanners license,misconfig,secret,vuln
+          --format sarif
+          --output trivy.sarif
+          ${{ forgejo.workspace }}
+
+      - name: Upload report
+        uses: https://data.forgejo.org/forgejo/upload-artifact@16871d9e8cfcf27ff31822cac382bbb5450f1e1e # v4.3.1
+        with:
+          name: trivy
+          path: trivy.sarif

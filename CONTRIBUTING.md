@@ -44,7 +44,7 @@ Please report unacceptable behavior to <community@9dev.tech>.
 > If you want to ask a question, we assume that you have read the available
 > [Documentation]().
 
-Before you ask a question, it is best to search for existing [Issues](/issues)
+Before you ask a question, it is best to search for existing [Issues][issues]
 that might help you. In case you have found a suitable issue and still need
 clarification, you can write your question in this issue.
 It is also advisable to search the internet for answers first.
@@ -52,7 +52,7 @@ It is also advisable to search the internet for answers first.
 If you then still feel the need to ask a question and need clarification, we
 recommend the following:
 
-- Open an [Issue](/issues/new).
+- Open an [Issue][new-issue].
 - Provide as much context as you can about what you're running into.
 - Provide project and platform versions (nodejs, npm, etc), depending on what
   seems relevant.
@@ -86,7 +86,7 @@ as fast as possible.
   [this section](#i-have-a-question)).
 - To see if other users have experienced (and potentially already solved) the
   same issue you are having, check if there is not already a bug report existing
-  for your bug or error in the [bug tracker](issues?q=label%3Abug).
+  for your bug or error in the [bug tracker][bug-issues].
 - Also make sure to search the internet (including Stack Overflow) to see if
   users outside of the GitHub community have discussed the issue.
 - Collect information about the bug:
@@ -104,10 +104,10 @@ as fast as possible.
 > including sensitive information to the issue tracker, or elsewhere in public.
 > Instead sensitive bugs must be sent by email to <security@9dev.tech>.
 
-We use GitLab issues to track bugs and errors. If you run into an issue with the
+We use GitHub issues to track bugs and errors. If you run into an issue with the
 project:
 
-- Open an [Issue](/issues/new).
+- Open an [Issue][new-issue].
   (Since we can't be sure at this point whether it is a bug or not, we ask you
   not to talk about a bug yet and not to label the issue.)
 - Explain the behavior you would expect and the actual behavior.
@@ -142,7 +142,7 @@ your suggestion and find related suggestions.
 - Make sure that you are using the latest version.
 - Read the [documentation]() carefully and find out if the functionality is
   already covered, maybe by an individual configuration.
-- Perform a [search](/issues) to see if the enhancement has already been
+- Perform a [search][issues] to see if the enhancement has already been
   suggested. If it has, add a comment to the existing issue instead of opening a
   new one.
 - Find out whether your idea fits with the scope and aims of the project.
@@ -153,7 +153,7 @@ your suggestion and find related suggestions.
 
 #### How Do I Submit a Good Enhancement Suggestion?
 
-Enhancement suggestions are tracked as [GitLab issues](/issues).
+Enhancement suggestions are tracked as [GitHub issues][issues].
 
 - Use a **clear and descriptive title** for the issue to identify the
   suggestion.
@@ -187,3 +187,6 @@ This guide is based on the **contributing.md**.
 [Make your own](https://contributing.md/)!
 
 [1]: https://gist.github.com/joshbuchea/6f47e86d2510bce28f8e7f42ae84c716
+[issues]: https://github.com/9-Developers/Omoikane/issues
+[new-issue]: https://github.com/9-Developers/Omoikane/issues/new
+[bug-issues]: https://github.com/9-Developers/Omoikane/issues?q=label%3Abug

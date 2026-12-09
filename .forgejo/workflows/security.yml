@@ -10,7 +10,7 @@ on:
 jobs:
   secrets:
     name: Secrets
-    runs-on: ci-security
+    runs-on: security/freebsd/amd64
     timeout-minutes: 10
     steps:
       - name: Check out repository
@@ -25,7 +25,7 @@ jobs:
 
   semgrep:
     name: Semgrep
-    runs-on: ci-security
+    runs-on: security/freebsd/amd64
     timeout-minutes: 15
     steps:
       - name: Check out repository
@@ -54,7 +54,7 @@ jobs:
 
   trivy-blocking:
     name: Trivy (blocking)
-    runs-on: ci-security
+    runs-on: security/freebsd/amd64
     timeout-minutes: 15
     steps:
       - name: Check out repository
@@ -74,7 +74,7 @@ jobs:
 
   trivy-report:
     name: Trivy (report)
-    runs-on: ci-security
+    runs-on: security/freebsd/amd64
     timeout-minutes: 15
     steps:
       - name: Check out repository

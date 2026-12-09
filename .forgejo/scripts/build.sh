@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# The ci-go image supplies Go and FreeBSD tar (including ZIP support).
+# The go/freebsd image supplies Go and FreeBSD tar (including ZIP support).
 export CGO_ENABLED=0
 mkdir -p dist
 staging="$(mktemp -d)"

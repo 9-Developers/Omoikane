@@ -10,7 +10,7 @@ on:
 jobs:
   build:
     name: Test and cross-compile
-    runs-on: ci-go
+    runs-on: go/freebsd/amd64
     timeout-minutes: 30
     steps:
       - name: Check out repository

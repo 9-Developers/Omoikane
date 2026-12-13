@@ -1,10 +1,9 @@
 name: Security
 
 on:
-  pull_request:
   push:
     branches:
-      - main
+      - "**"
   workflow_call:
 
 jobs:
@@ -21,7 +20,22 @@ jobs:
           ref: ${{ forgejo.sha }}
 
       - name: Scan Git history
-        run: gitleaks detect --no-banner --redact --verbose --source .
+        run: >-
+          gitleaks
+          detect
+          --no-banner
+          --redact
+          --verbose
+          --source .
+          --report-format sarif
+          --report-path gitleaks.sarif
+
+      - name: Upload report
+        if: always()
+        uses: https://data.forgejo.org/forgejo/upload-artifact@16871d9e8cfcf27ff31822cac382bbb5450f1e1e # v4.3.1
+        with:
+          name: gitleaks
+          path: gitleaks.sarif
 
   semgrep:
     name: Semgrep
@@ -93,6 +107,7 @@ jobs:
           ${{ forgejo.workspace }}
 
       - name: Upload report
+        if: always()
         uses: https://data.forgejo.org/forgejo/upload-artifact@16871d9e8cfcf27ff31822cac382bbb5450f1e1e # v4.3.1
         with:
           name: trivy

@@ -98,7 +98,7 @@ func parseRun(run *run, report *Report) {
 		}
 		if len(res.Locations) > 0 {
 			loc := &res.Locations[0].PhysicalLocation
-			f.Path = resolvePath(loc.ArtifactLocation, run.OriginalURIBaseIDs)
+			f.Path = resolvePath(loc.ArtifactLocation, run.OriginalURIBaseIDs, run.Artifacts)
 			f.StartLine, f.EndLine = lines(loc.Region)
 		}
 		report.Findings = append(report.Findings, f)
@@ -217,6 +217,11 @@ func securitySeverity(raw json.RawMessage) (Severity, bool) {
 // rule, or the rule description.
 func message(res *result, rl *rule) string {
 	if res.Message.Text != "" {
+		// Only substitute when arguments are present: producers that never
+		// use placeholders often leave literal braces unescaped.
+		if len(res.Message.Arguments) > 0 {
+			return formatMessage(res.Message.Text, res.Message.Arguments)
+		}
 		return res.Message.Text
 	}
 	if rl != nil {
@@ -235,31 +240,47 @@ func message(res *result, rl *rule) string {
 
 // formatMessage substitutes {n} placeholders and unescapes doubled braces,
 // as described in SARIF 2.1.0 section 3.11.5.
+//
+// The output is capped just above MaxMessageBytes so the caller's truncate
+// can cut on a rune boundary without the result retaining a larger buffer.
 func formatMessage(format string, args []string) string {
+	const limit = MaxMessageBytes + utf8.UTFMax
 	var b strings.Builder
+	// write appends as much of s as fits and reports whether there is room
+	// for more.
+	write := func(s string) bool {
+		if room := limit - b.Len(); len(s) > room {
+			b.WriteString(s[:room])
+			return false
+		}
+		b.WriteString(s)
+		return b.Len() < limit
+	}
+
 	for i := 0; i < len(format); i++ {
 		c := format[i]
+		var ok bool
 		switch {
 		case (c == '{' || c == '}') && i+1 < len(format) && format[i+1] == c:
-			b.WriteByte(c)
+			ok = write(format[i : i+1])
 			i++
 		case c == '{':
 			end := strings.IndexByte(format[i:], '}')
 			if end < 0 {
-				b.WriteString(format[i:])
+				write(format[i:])
 				return b.String()
 			}
 			n, err := strconv.Atoi(format[i+1 : i+end])
 			if err != nil || n < 0 || n >= len(args) {
-				b.WriteString(format[i : i+end+1])
+				ok = write(format[i : i+end+1])
 			} else {
-				b.WriteString(args[n])
+				ok = write(args[n])
 			}
 			i += end
 		default:
-			b.WriteByte(c)
+			ok = write(format[i : i+1])
 		}
-		if b.Len() > MaxMessageBytes {
+		if !ok {
 			break
 		}
 	}
@@ -271,11 +292,26 @@ func formatMessage(format string, args []string) string {
 // A relative URI is relative to its uriBaseId, which is the scan root. Scans
 // run from the repository root, so the URI is used as the path, prefixed by
 // any relative URIs in the base chain. Absolute URIs cannot be mapped to the
-// repository and resolve to "".
-func resolvePath(loc artifactLocation, bases map[string]artifactLocation) string {
+// repository and resolve to "". So do cyclic or overly deep base chains.
+//
+// A location with only an index refers to run.artifacts; an invalid index
+// resolves to "".
+func resolvePath(loc artifactLocation, bases map[string]artifactLocation, artifacts []artifact) string {
+	if loc.URI == "" && loc.Index != nil {
+		if *loc.Index < 0 || *loc.Index >= len(artifacts) {
+			return ""
+		}
+		loc = artifacts[*loc.Index].Location
+	}
+
 	parts := []string{loc.URI}
 	baseID := loc.URIBaseID
-	for depth := 0; baseID != "" && depth < maxBaseDepth; depth++ {
+	seen := make(map[string]bool)
+	for baseID != "" {
+		if seen[baseID] || len(seen) >= maxBaseDepth {
+			return ""
+		}
+		seen[baseID] = true
 		base, ok := bases[baseID]
 		if !ok || base.URI == "" || isAbsolute(base.URI) {
 			break
@@ -365,6 +401,11 @@ type run struct {
 	Tool               tool                        `json:"tool"`
 	Results            []result                    `json:"results"`
 	OriginalURIBaseIDs map[string]artifactLocation `json:"originalUriBaseIds"`
+	Artifacts          []artifact                  `json:"artifacts"`
+}
+
+type artifact struct {
+	Location artifactLocation `json:"location"`
 }
 
 type tool struct {
@@ -440,6 +481,7 @@ type physicalLocation struct {
 type artifactLocation struct {
 	URI       string `json:"uri"`
 	URIBaseID string `json:"uriBaseId"`
+	Index     *int   `json:"index"`
 }
 
 type region struct {

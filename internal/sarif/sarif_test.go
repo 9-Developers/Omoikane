@@ -149,7 +149,7 @@ func TestParseTrivyDetails(t *testing.T) {
 		Tool:        "Trivy",
 		ToolVersion: "dev",
 		RuleID:      "CVE-2024-45337",
-		Title:       f.Title,
+		Title:       "golang.org/x/crypto/ssh: Misuse of ServerConfig.PublicKeyCallback may cause authorization bypass in golang.org/x/crypto",
 		Severity:    SeverityHigh,
 		Path:        "go.mod",
 		StartLine:   1,
@@ -243,12 +243,20 @@ func TestParseEdgeCases(t *testing.T) {
 		},
 		{
 			RuleID: "R1", Title: "RuleOne", Severity: SeverityLow,
-			Path:    "a/a/a/a/a/a/a/a/x.go",
 			Message: "index disagrees with id", HelpURI: "https://example.com/r1",
 		},
 		{
 			RuleID: "R2", Title: "R2", Severity: SeverityInfo,
 			Message: "level none",
+		},
+		{
+			RuleID: "R2", Title: "R2", Severity: SeverityHigh,
+			Path: "pkg/a.go", StartLine: 7, EndLine: 7,
+			Message: "Inline arg {kept} {1}",
+		},
+		{
+			RuleID: "R2", Title: "R2", Severity: SeverityHigh,
+			Message: "Literal {{braces}} without arguments",
 		},
 	}
 
@@ -304,6 +312,47 @@ func TestParseMaxFindings(t *testing.T) {
 	}
 	if len(report.Findings) != MaxFindings || report.Dropped != 5 {
 		t.Errorf("got %d findings, %d dropped", len(report.Findings), report.Dropped)
+	}
+}
+
+func TestFormatMessageBounded(t *testing.T) {
+	huge := strings.Repeat("x", 1<<20)
+	tests := map[string]struct {
+		format string
+		args   []string
+	}{
+		"unmatched brace": {format: "{" + huge},
+		"literal text":    {format: huge},
+		"large argument":  {format: "a {0} b", args: []string{huge}},
+		"many arguments":  {format: strings.Repeat("{0}", 1000), args: []string{strings.Repeat("y", 100)}},
+	}
+	for name, tt := range tests {
+		t.Run(name, func(t *testing.T) {
+			got := formatMessage(tt.format, tt.args)
+			if len(got) > MaxMessageBytes+utf8.UTFMax {
+				t.Errorf("len = %d, want <= %d", len(got), MaxMessageBytes+utf8.UTFMax)
+			}
+			if len(got) < MaxMessageBytes {
+				t.Errorf("len = %d, output cut short", len(got))
+			}
+		})
+	}
+}
+
+func TestParseSharedTemplateBounded(t *testing.T) {
+	template := `{` + strings.Repeat("x", 1<<20)
+	input := `{"version":"2.1.0","runs":[{"tool":{"driver":{"name":"t","rules":[` +
+		`{"id":"r","messageStrings":{"m":{"text":"` + template + `"}}}]}},"results":[` +
+		`{"ruleId":"r","message":{"id":"m"}},{"ruleId":"r","message":{"id":"m"}}]}]}`
+
+	report, err := Parse(strings.NewReader(input))
+	if err != nil {
+		t.Fatal(err)
+	}
+	for i, f := range report.Findings {
+		if len(f.Message) > MaxMessageBytes {
+			t.Errorf("finding %d: len(Message) = %d", i, len(f.Message))
+		}
 	}
 }
 

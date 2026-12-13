@@ -10,10 +10,16 @@
           "rules": [
             {
               "id": "R0",
-              "shortDescription": { "text": "Rule zero" },
-              "defaultConfiguration": { "level": "note" },
+              "shortDescription": {
+                "text": "Rule zero"
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
               "messageStrings": {
-                "default": { "text": "Found {0} in {1} {{literal}} {7}" }
+                "default": {
+                  "text": "Found {0} in {1} {{literal}} {7}"
+                }
               },
               "helpUri": "javascript:alert(1)"
             },
@@ -21,30 +27,53 @@
               "id": "R1",
               "name": "RuleOne",
               "helpUri": "https://example.com/r1",
-              "properties": { "security-severity": 3.1 }
+              "properties": {
+                "security-severity": 3.1
+              }
             },
             {
               "id": "R2",
-              "defaultConfiguration": { "level": "error" }
+              "defaultConfiguration": {
+                "level": "error"
+              }
             }
           ]
         }
       },
       "originalUriBaseIds": {
-        "ROOT": { "uri": "file:///workspace/repo/" },
-        "SRC": { "uri": "src/", "uriBaseId": "ROOT" },
-        "LOOP": { "uri": "a/", "uriBaseId": "LOOP" }
+        "ROOT": {
+          "uri": "file:///workspace/repo/"
+        },
+        "SRC": {
+          "uri": "src/",
+          "uriBaseId": "ROOT"
+        },
+        "LOOP": {
+          "uri": "a/",
+          "uriBaseId": "LOOP"
+        }
       },
       "results": [
         {
           "ruleId": "R0",
           "ruleIndex": 0,
-          "message": { "id": "default", "arguments": ["x", "y"] },
+          "message": {
+            "id": "default",
+            "arguments": [
+              "x",
+              "y"
+            ]
+          },
           "locations": [
             {
               "physicalLocation": {
-                "artifactLocation": { "uri": "main.go", "uriBaseId": "SRC" },
-                "region": { "startLine": 3 }
+                "artifactLocation": {
+                  "uri": "main.go",
+                  "uriBaseId": "SRC"
+                },
+                "region": {
+                  "startLine": 3
+                }
               }
             }
           ]
@@ -52,23 +81,36 @@
         {
           "ruleId": "R1",
           "level": "error",
-          "message": { "text": "score wins over level" },
+          "message": {
+            "text": "score wins over level"
+          },
           "locations": [
             {
               "physicalLocation": {
-                "artifactLocation": { "uri": "file:///abs/path.go" },
-                "region": { "startLine": 1, "endLine": 2 }
+                "artifactLocation": {
+                  "uri": "file:///abs/path.go"
+                },
+                "region": {
+                  "startLine": 1,
+                  "endLine": 2
+                }
               }
             }
           ]
         },
         {
-          "rule": { "index": 2 },
-          "message": { "text": "rule by reference index" },
+          "rule": {
+            "index": 2
+          },
+          "message": {
+            "text": "rule by reference index"
+          },
           "locations": [
             {
               "physicalLocation": {
-                "artifactLocation": { "uri": "../escape.go" }
+                "artifactLocation": {
+                  "uri": "../escape.go"
+                }
               }
             }
           ]
@@ -76,22 +118,43 @@
         {
           "ruleId": "R2",
           "kind": "pass",
-          "message": { "text": "skipped: pass" }
+          "message": {
+            "text": "skipped: pass"
+          }
         },
         {
           "ruleId": "R2",
-          "suppressions": [{ "kind": "inSource", "status": "accepted" }],
-          "message": { "text": "skipped: suppressed" }
+          "suppressions": [
+            {
+              "kind": "inSource",
+              "status": "accepted"
+            }
+          ],
+          "message": {
+            "text": "skipped: suppressed"
+          }
         },
         {
           "ruleId": "R2",
-          "suppressions": [{ "kind": "external", "status": "rejected" }],
-          "message": { "text": "kept: suppression rejected" },
+          "suppressions": [
+            {
+              "kind": "external",
+              "status": "rejected"
+            }
+          ],
+          "message": {
+            "text": "kept: suppression rejected"
+          },
           "locations": [
             {
               "physicalLocation": {
-                "artifactLocation": { "uri": "dir%20name/./f.go" },
-                "region": { "startLine": 10, "endLine": 5 }
+                "artifactLocation": {
+                  "uri": "dir%20name/./f.go"
+                },
+                "region": {
+                  "startLine": 10,
+                  "endLine": 5
+                }
               }
             }
           ]
@@ -99,16 +162,23 @@
         {
           "ruleId": "UNKNOWN",
           "message": {},
-          "properties": { "security-severity": "9.8" }
+          "properties": {
+            "security-severity": "9.8"
+          }
         },
         {
           "ruleId": "R1",
           "ruleIndex": 0,
-          "message": { "text": "index disagrees with id" },
+          "message": {
+            "text": "index disagrees with id"
+          },
           "locations": [
             {
               "physicalLocation": {
-                "artifactLocation": { "uri": "x.go", "uriBaseId": "LOOP" }
+                "artifactLocation": {
+                  "uri": "x.go",
+                  "uriBaseId": "LOOP"
+                }
               }
             }
           ]
@@ -116,7 +186,53 @@
         {
           "ruleId": "R2",
           "level": "none",
-          "message": { "text": "level none" }
+          "message": {
+            "text": "level none"
+          }
+        },
+        {
+          "ruleId": "R2",
+          "message": {
+            "text": "Inline {0} {{kept}} {1}",
+            "arguments": [
+              "arg"
+            ]
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "index": 0
+                },
+                "region": {
+                  "startLine": 7
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "R2",
+          "message": {
+            "text": "Literal {{braces}} without arguments"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "index": 5
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "artifacts": [
+        {
+          "location": {
+            "uri": "pkg/a.go",
+            "uriBaseId": "ROOT"
+          }
         }
       ]
     }

@@ -1,0 +1,8 @@
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Commit SHA in the gitleaks SARIF test fixture"
+paths = ['''^internal/sarif/testdata/gitleaks\.sarif$''']
+regexes = ['''^d6b255fd71789c343dadc416872b067b97ec3e52$''']
+condition = "AND"

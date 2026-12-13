@@ -10,6 +10,9 @@ and this project adheres to
 
 ### Added
 
+- SARIF 2.1.0 parser that normalizes Trivy, Semgrep, and gitleaks results
+  into findings with a common severity scale.
+
 ### Changed
 
 - Restructured source into `cmd/omoikane` and `internal/sarif`.

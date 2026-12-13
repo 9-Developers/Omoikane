@@ -1,0 +1,99 @@
+{
+  "version": "2.1.0",
+  "runs": [
+    {
+      "invocations": [
+        {
+          "executionSuccessful": true,
+          "toolExecutionNotifications": [
+            {
+              "descriptor": {
+                "id": "Syntax error"
+              },
+              "level": "warning",
+              "message": {
+                "text": "Syntax error at line /workspace/9-Developers/Valorant-Randomizer/templates/about.html:4:\n `/Valorant Randomizer.png\") }}\"\n        width` was unexpected"
+              }
+            },
+            {
+              "descriptor": {
+                "id": "Syntax error"
+              },
+              "level": "warning",
+              "message": {
+                "text": "Syntax error at line /workspace/9-Developers/Valorant-Randomizer/templates/base.html:11:\n `\") }}\"` was unexpected"
+              }
+            }
+          ]
+        }
+      ],
+      "results": [
+        {
+          "fingerprints": {
+            "matchBasedId/v1": "requires login"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "/workspace/9-Developers/Valorant-Randomizer/pnpm-workspace.yaml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "endColumn": 24,
+                  "endLine": 4,
+                  "snippet": {
+                    "text": "REDACTED"
+                  },
+                  "startColumn": 20,
+                  "startLine": 4
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "This pnpm workspace configuration does not set a minimum release age. Newly published packages can be malicious or unstable. Add `minimumReleaseAge: 10080` (minutes) to wait at least seven days before installing newly published package versions. Added in: v10.16.0 Reference: https://pnpm.io/settings#minimumreleaseage"
+          },
+          "properties": {},
+          "ruleId": "package_managers.pnpm.pnpm-missing-minimum-release-age.pnpm-minimum-release-age"
+        }
+      ],
+      "tool": {
+        "driver": {
+          "name": "Semgrep OSS",
+          "rules": [
+            {
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "fullDescription": {
+                "text": "This pnpm workspace configuration does not set a minimum release age. Newly published packages can be malicious or unstable. Add `minimumReleaseAge: 10080` (minutes) to wait at least seven days before installing newly published package versions. Added in: v10.16.0 Reference: https://pnpm.io/settings#minimumreleaseage"
+              },
+              "help": {
+                "markdown": "This pnpm workspace configuration does not set a minimum release age. Newly published packages can be malicious or unstable. Add `minimumReleaseAge: 10080` (minutes) to wait at least seven days before installing newly published package versions. Added in: v10.16.0 Reference: https://pnpm.io/settings#minimumreleaseage\n\n#### 💎 Enable cross-file analysis and Pro rules for free at <a href='https://sg.run/pro'>sg.run/pro</a>\n\n<b>References:</b>\n - [Semgrep Rule](https://semgrep.dev/r/package_managers.pnpm.pnpm-missing-minimum-release-age.pnpm-minimum-release-age)\n - [https://pnpm.io/settings#minimumreleaseage](https://pnpm.io/settings#minimumreleaseage)\n",
+                "text": "This pnpm workspace configuration does not set a minimum release age. Newly published packages can be malicious or unstable. Add `minimumReleaseAge: 10080` (minutes) to wait at least seven days before installing newly published package versions. Added in: v10.16.0 Reference: https://pnpm.io/settings#minimumreleaseage\n💎 Enable cross-file analysis and Pro rules for free at sg.run/pro"
+              },
+              "helpUri": "https://semgrep.dev/r/package_managers.pnpm.pnpm-missing-minimum-release-age.pnpm-minimum-release-age",
+              "id": "package_managers.pnpm.pnpm-missing-minimum-release-age.pnpm-minimum-release-age",
+              "name": "package_managers.pnpm.pnpm-missing-minimum-release-age.pnpm-minimum-release-age",
+              "properties": {
+                "precision": "very-high",
+                "tags": [
+                  "CWE-829: Inclusion of Functionality from Untrusted Control Sphere",
+                  "HIGH CONFIDENCE",
+                  "OWASP-A08:2021 - Software and Data Integrity Failures",
+                  "security"
+                ]
+              },
+              "shortDescription": {
+                "text": "Semgrep Finding: package_managers.pnpm.pnpm-missing-minimum-release-age.pnpm-minimum-release-age"
+              }
+            }
+          ],
+          "semanticVersion": "1.130.0"
+        }
+      }
+    }
+  ],
+  "$schema": "https://docs.oasis-open.org/sarif/sarif/v2.1.0/os/schemas/sarif-schema-2.1.0.json"
+}

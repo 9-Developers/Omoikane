@@ -12,6 +12,9 @@ and this project adheres to
 
 ### Changed
 
+- Restructured source into `cmd/omoikane` and `internal/sarif`.
+- Rewrote the README description.
+
 ### Deprecated
 
 ### Fixed

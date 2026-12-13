@@ -19,7 +19,7 @@ for target in freebsd/amd64 freebsd/arm64 linux/amd64 linux/arm64 darwin/arm64 w
 	fi
 
 	echo "Building $target"
-	GOOS="$os" GOARCH="$arch" go build -trimpath -o "$package/$binary" ./src
+	GOOS="$os" GOARCH="$arch" go build -trimpath -o "$package/$binary" ./cmd/omoikane
 	cp LICENSE "$package/LICENSE"
 
 	if [[ "$os" == windows ]]; then

@@ -14,6 +14,7 @@ and this project adheres to
 
 - Restructured source into `cmd/omoikane` and `internal/sarif`.
 - Rewrote the README description.
+- Security scans run on `.` so SARIF paths are repository-relative.
 
 ### Deprecated
 

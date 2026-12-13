@@ -62,6 +62,9 @@ with backoff.
 Repositories that use Omoikane must run CI on pushes to every branch, not on
 `pull_request`, because pull requests are not opened on Forgejo. Scanner jobs
 upload SARIF artifacts with `if: always()` so failing scans still report.
+Scanners run from the repository root and scan `.`, not
+`${{ forgejo.workspace }}`: absolute paths in SARIF cannot be mapped to
+repository files, so those findings are counted but never shown inline.
 
 ## Conventions
 

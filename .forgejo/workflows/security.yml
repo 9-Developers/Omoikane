@@ -57,7 +57,7 @@ jobs:
           --sarif-output=semgrep.sarif
           --text
           --error
-          ${{ forgejo.workspace }}
+          .
 
       - name: Upload report
         if: always()
@@ -84,7 +84,7 @@ jobs:
           --exit-code 1
           --severity HIGH,CRITICAL
           --scanners license,misconfig,secret,vuln
-          ${{ forgejo.workspace }}
+          .
 
   trivy-report:
     name: Trivy (report)
@@ -104,7 +104,7 @@ jobs:
           --scanners license,misconfig,secret,vuln
           --format sarif
           --output trivy.sarif
-          ${{ forgejo.workspace }}
+          .
 
       - name: Upload report
         if: always()

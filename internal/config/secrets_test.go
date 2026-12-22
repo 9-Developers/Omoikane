@@ -9,8 +9,10 @@ import (
 	"crypto/x509"
 	"encoding/json"
 	"encoding/pem"
+	"errors"
 	"fmt"
 	"log/slog"
+	"os"
 	"path/filepath"
 	"strings"
 	"sync"
@@ -131,15 +133,16 @@ func TestLoadSecretsErrors(t *testing.T) {
 		env         string
 		value, file string
 		want        string
+		wantErr     error
 	}{
-		{"both set", envForgejoToken, leak, writeFile(t, leak), "both set"},
-		{"blank value", envGitHubWebhookSecret, " \n", "", "is empty"},
-		{"blank file", envForgejoWebhookSecret, "", writeFile(t, "\n"), "_FILE is empty"},
-		{"missing file", envForgejoToken, "", filepath.Join(t.TempDir(), leak), "no such file"},
-		{"app ID not a number", envGitHubAppID, leak, "", "positive integer"},
-		{"app ID zero", envGitHubAppID, "0", "", "positive integer"},
-		{"key not PEM", envGitHubPrivateKey, leak, "", "RSA private key"},
-		{"key not RSA", envGitHubPrivateKey, pkcs8PEM(t, ecKey), "", "RSA private key"},
+		{"both set", envForgejoToken, leak, writeFile(t, leak), "both set", nil},
+		{"blank value", envGitHubWebhookSecret, " \n", "", "is empty", nil},
+		{"blank file", envForgejoWebhookSecret, "", writeFile(t, "\n"), "_FILE is empty", nil},
+		{"missing file", envForgejoToken, "", filepath.Join(t.TempDir(), leak), "read ", os.ErrNotExist},
+		{"app ID not a number", envGitHubAppID, leak, "", "positive integer", nil},
+		{"app ID zero", envGitHubAppID, "0", "", "positive integer", nil},
+		{"key not PEM", envGitHubPrivateKey, leak, "", "RSA private key", nil},
+		{"key not RSA", envGitHubPrivateKey, pkcs8PEM(t, ecKey), "", "RSA private key", nil},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
@@ -152,6 +155,9 @@ func TestLoadSecretsErrors(t *testing.T) {
 			}
 			if msg := err.Error(); !strings.Contains(msg, tt.want) || !strings.Contains(msg, tt.env) {
 				t.Errorf("error = %q, want it to contain %q and %s", msg, tt.want, tt.env)
+			}
+			if tt.wantErr != nil && !errors.Is(err, tt.wantErr) {
+				t.Errorf("error = %v, want it to wrap %v", err, tt.wantErr)
 			}
 			if strings.Contains(err.Error(), leak) {
 				t.Errorf("error leaks the secret: %v", err)

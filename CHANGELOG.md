@@ -12,6 +12,8 @@ and this project adheres to
 
 - SARIF 2.1.0 parser that normalizes Trivy, Semgrep, and gitleaks results
   into findings with a common severity scale.
+- Configuration loading: a JSON file maps Forgejo repositories to their GitHub
+  mirrors, and secrets come from environment variables or files.
 
 ### Changed
 

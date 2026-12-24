@@ -1,0 +1,66 @@
+[
+  {
+    "id": 2594,
+    "run_id": 523,
+    "attempt": 1,
+    "handle": "057f3fd4-2a80-4482-8389-4cf1a64067f9",
+    "repo_id": 15,
+    "owner_id": 2,
+    "name": "Secrets",
+    "html_url": "https://git.9dev.tech/9-Developers/Omoikane/actions/runs/25/jobs/0/attempt/1",
+    "needs": null,
+    "runs_on": [
+      "security/freebsd/amd64"
+    ],
+    "task_id": 2341,
+    "status": "success"
+  },
+  {
+    "id": 2595,
+    "run_id": 523,
+    "attempt": 1,
+    "handle": "8340ba51-ea25-468e-b893-c5a48d4eccb1",
+    "repo_id": 15,
+    "owner_id": 2,
+    "name": "Semgrep",
+    "html_url": "https://git.9dev.tech/9-Developers/Omoikane/actions/runs/25/jobs/1/attempt/1",
+    "needs": null,
+    "runs_on": [
+      "security/freebsd/amd64"
+    ],
+    "task_id": 2342,
+    "status": "success"
+  },
+  {
+    "id": 2596,
+    "run_id": 523,
+    "attempt": 1,
+    "handle": "0c2d558d-2239-488e-ad54-df7b7c20f2c9",
+    "repo_id": 15,
+    "owner_id": 2,
+    "name": "Trivy (blocking)",
+    "html_url": "https://git.9dev.tech/9-Developers/Omoikane/actions/runs/25/jobs/2/attempt/1",
+    "needs": null,
+    "runs_on": [
+      "security/freebsd/amd64"
+    ],
+    "task_id": 2343,
+    "status": "success"
+  },
+  {
+    "id": 2597,
+    "run_id": 523,
+    "attempt": 1,
+    "handle": "3aac516e-255f-46d3-a866-9959158338ba",
+    "repo_id": 15,
+    "owner_id": 2,
+    "name": "Trivy (report)",
+    "html_url": "https://git.9dev.tech/9-Developers/Omoikane/actions/runs/25/jobs/3/attempt/1",
+    "needs": null,
+    "runs_on": [
+      "security/freebsd/amd64"
+    ],
+    "task_id": 2344,
+    "status": "success"
+  }
+]

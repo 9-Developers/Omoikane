@@ -14,6 +14,10 @@ and this project adheres to
   into findings with a common severity scale.
 - Configuration loading: a JSON file maps Forgejo repositories to their GitHub
   mirrors, and secrets come from environment variables or files.
+- Forgejo API client that lists workflow runs, jobs, and artifacts, and
+  extracts size-limited SARIF reports from artifact archives.
+- Webhook handler for Forgejo 17 workflow-run events with signature
+  verification.
 
 ### Changed
 

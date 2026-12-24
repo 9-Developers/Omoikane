@@ -191,6 +191,41 @@ func TestCheckRedirect(t *testing.T) {
 	}
 }
 
+func TestRedirectSendsTokenOnlyToConfiguredOrigin(t *testing.T) {
+	authorization := func(got *string) http.HandlerFunc {
+		return func(w http.ResponseWriter, r *http.Request) {
+			*got = r.Header.Get("Authorization")
+			fmt.Fprint(w, "[]")
+		}
+	}
+	// Both servers listen on 127.0.0.1, so only the port differs.
+	var other, same string
+	storage := httptest.NewServer(authorization(&other))
+	defer storage.Close()
+
+	target := storage.URL
+	c := newTestClient(t, func(w http.ResponseWriter, r *http.Request) {
+		if r.URL.Path == "/moved" {
+			authorization(&same)(w, r)
+			return
+		}
+		http.Redirect(w, r, target, http.StatusFound)
+	})
+	if _, err := c.ListJobs(context.Background(), testRepo, 1); err != nil {
+		t.Fatal(err)
+	}
+	if other != "" {
+		t.Error("sent the token to another origin")
+	}
+	target = "/moved"
+	if _, err := c.ListJobs(context.Background(), testRepo, 1); err != nil {
+		t.Fatal(err)
+	}
+	if same != "token test-token" {
+		t.Errorf("same origin: Authorization = %q", same)
+	}
+}
+
 func TestDownloadReports(t *testing.T) {
 	c := newTestClient(t, serveFixture(t, "/api/v1/repos/9-Developers/Omoikane/actions/artifacts/553/zip", "trivy.zip", nil))
 	reports, err := c.DownloadReports(context.Background(), testRepo, 553)

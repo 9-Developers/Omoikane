@@ -58,14 +58,18 @@ func NewClient(baseURL string, token config.Secret) *Client {
 	}
 }
 
-// checkRedirect refuses to leave HTTPS, because net/http keeps the token on
-// redirects within the same host. It drops the token itself on other hosts.
+// checkRedirect refuses to leave HTTPS and sends the token only to the
+// configured origin. On its own, net/http would also send it to subdomains and
+// to other ports on the same host.
 func checkRedirect(req *http.Request, via []*http.Request) error {
 	if len(via) >= maxRedirects {
 		return fmt.Errorf("stopped after %d redirects", maxRedirects)
 	}
 	if via[0].URL.Scheme == "https" && req.URL.Scheme != "https" {
 		return errors.New("refused redirect from https to " + req.URL.Scheme)
+	}
+	if req.URL.Scheme != via[0].URL.Scheme || req.URL.Host != via[0].URL.Host {
+		req.Header.Del("Authorization")
 	}
 	return nil
 }
